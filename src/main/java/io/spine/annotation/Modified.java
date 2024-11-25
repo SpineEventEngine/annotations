@@ -42,7 +42,7 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 
 /**
  * The {@code Modified} annotation is used to mark the source code which was
- * {@linkplain javax.annotation.Generated created} by one code generator and then
+ * {@linkplain Generated created} by one code generator and then
  * modified by another code generator hereby referenced as "modifier".
  *
  * <p>The {code value} element must contain the name of the modifier.
@@ -56,21 +56,21 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
  * <p>The {@code comment} element is the place for comments authors of code modifiers
  * may want to leave about the modifications made to the code.
  *
- * <p>If there the number of changes that a modifier applies to original source files are
- * significant and are likely to overwhelm the value of the {@code comment} element,
+ * <p>If changes that a modifier applies to original source files are significant and
+ * are likely to overwhelm the value of the {@code comment} element,
  * authors of modifiers may consider putting a URL to the documentation which outlines
  * the nature of changes applied by the modifier.
  *
- * @see javax.annotation.Generated
+ * @see Generated
  * @since 2.0.0
  */
 @Documented
 @Retention(SOURCE)
-@Target({PACKAGE, TYPE, ANNOTATION_TYPE, METHOD, CONSTRUCTOR, FIELD, LOCAL_VARIABLE, PARAMETER})
+@Target({PACKAGE, TYPE, ANNOTATION_TYPE, CONSTRUCTOR, METHOD, FIELD, LOCAL_VARIABLE, PARAMETER})
 public @interface Modified {
 
     /**
-     * Provides the name and other optional references to the code generator.
+     * Provides the name and other optional references (e.g., the version) to the code generator.
      */
     String[] value();
 
