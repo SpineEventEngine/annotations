@@ -43,18 +43,17 @@ import kotlin.annotation.AnnotationTarget.VALUE_PARAMETER
  * This annotation serves as a marker to indicate that the visibility of a class, method, field,
  * or other program element has been increased specifically to support testing.
  *
- * ### Usage Guidelines
+ * Apply this annotation to elements that would normally have more restricted visibility
+ * (e.g., `private` or `internal`) but need to be more visible for testing purposes.
  *
- * - Apply this annotation to elements that would normally have more restricted visibility
- *   (e.g., `private` or `internal`) but need to be more visible for testing purposes.
+ * This annotation does not actually restrict access to the annotated element.
+ * It is purely informational and serves as documentation.
  *
- * - This annotation does not actually restrict access to the annotated element.
- *   It is purely informational and serves as documentation.
+ * Avoid using this annotation on `public` or `protected` API elements that are
+ * part of your public contract. Instead, consider redesigning your API to avoid
+ * exposing implementation details.
  *
- * - Avoid using this annotation on `public` or `protected` API elements that are
- *   part of your public contract. Instead, consider redesigning your API to avoid
- *   exposing implementation details.
- *
+ * @see TestOnly
  * @see Internal
  * @since 2.0.0
  */
