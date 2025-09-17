@@ -28,6 +28,12 @@ package io.spine.annotation;
 
 import org.junit.jupiter.api.DisplayName;
 
+/**
+ * This test suite documents the way the {@link Generated} annotation
+ * can be used on a class.
+ *
+ * <p>
+ */
 @SuppressWarnings("UnusedNestedClass") // Nested classes are annotation targets.
 @DisplayName("`@Generated` annotation in Java should")
 class GeneratedJavaSpec {
@@ -48,9 +54,10 @@ class GeneratedJavaSpec {
 
     @Generated(
             value = {"With array", "of strings"},
-            timestamp = "20:05",
+            timestamp = "20:05", // could be any string, but the ISO format is preferred.
             comments = "Some comments"
     )
+    @SuppressWarnings("EmptyClass")
     private static class AllArguments {
     }
 }
