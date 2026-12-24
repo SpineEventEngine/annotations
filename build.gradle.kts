@@ -14,22 +14,49 @@
 
 import io.spine.dependency.local.TestLib
 import io.spine.gradle.publish.IncrementGuard
+import io.spine.gradle.publish.PublishingRepos
+import io.spine.gradle.publish.spinePublishing
+import io.spine.gradle.repo.standardToSpineSdk
+import io.spine.gradle.report.license.LicenseReporter
+import io.spine.gradle.report.pom.PomGenerator
+
+buildscript {
+    standardSpineSdkRepositories()
+    doForceVersions(configurations)
+}
+
+repositories.standardToSpineSdk()
 
 // Apply plugins to make type-safe extension accessors available in this script file.
 plugins {
     module
-    `project-report`
+    `gradle-doctor`
 }
+
+apply(from = "$rootDir/version.gradle.kts")
+group = "io.spine"
+version = rootProject.extra["versionToPublish"]!!
 apply<IncrementGuard>()
 
+spinePublishing {
+    destinations = with(PublishingRepos) {
+        setOf(
+            cloudArtifactRegistry,
+            gitHub("annotations")
+        )
+    }
+}
+
+// The annotations are used by the rest of the Spine SDK, including `spine-base` and
+// `spine-logging`. To avoid circular dependencies, this project must not have
+// production dependencies on other Spine artifacts.
 dependencies {
-    // Contains Spine framework annotations (e.g., @Internal) used for marking internal APIs.
-    // This module has no external runtime dependencies.
-    
-    // Test dependencies
     testImplementation(TestLib.lib)
 }
 
 dokka {
     moduleName.set("Annotations")
 }
+
+LicenseReporter.mergeAllReports(project)
+PomGenerator.applyTo(project)
