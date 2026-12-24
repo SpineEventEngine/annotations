@@ -1,0 +1,34 @@
+/*
+ * Copyright 2026 CodeMatters, Lda.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+ * except in compliance with the License. You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ * either express or implied. See the License for the specific language governing permissions
+ * and limitations under the License.
+ */
+
+package io.spine.dependency.lib
+
+/**
+ * https://github.com/googleapis/google-cloud-java
+ */
+@Suppress("unused", "ConstPropertyName")
+object GoogleCloud {
+
+    // https://github.com/googleapis/google-cloud-java/tree/main/sdk-platform-java/java-core
+    const val core = "com.google.cloud:google-cloud-core:2.77.0"
+
+    // https://github.com/googleapis/google-cloud-java/tree/main/java-pubsub/proto-google-cloud-pubsub-v1
+    const val pubSubGrpcApi = "com.google.api.grpc:proto-google-cloud-pubsub-v1:1.157.0"
+
+    // https://github.com/googleapis/google-cloud-java/tree/main/java-trace
+    const val trace = "com.google.cloud:google-cloud-trace:2.99.0"
+
+    // https://github.com/googleapis/google-cloud-java/tree/main/java-datastore
+    const val datastore = "com.google.cloud:google-cloud-datastore:3.7.0"
+}

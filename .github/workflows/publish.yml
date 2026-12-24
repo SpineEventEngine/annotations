@@ -1,0 +1,40 @@
+name: Publish
+
+# A thin caller. The job body — checkout, credentials, the Gradle publication
+# and the attestation — is the reusable `publishing.yml` hosted by `config`,
+# which the `uses:` line below points at. Keeping the body out of this
+# repository is what makes the attestation's signer `config` rather than this
+# file (SLSA Build Level 3); the comments in `publishing.yml` explain the
+# mechanism.
+#
+# `CONFIG_COMMIT` is a placeholder, not a ref: `migrate` replaces it on every
+# `./config/pull` with the commit of `config` this repository pins as its
+# submodule, so the workflow steps and `buildSrc` always come from the same
+# commit. It is never edited by hand.
+#
+# The permission grant is the union of what the two called jobs declare — a
+# called workflow can keep or reduce what it is given, never raise it — and
+# `secrets: inherit` passes the repository secrets the decryption steps need.
+
+# Consumers verify an artifact against the branch it was published from
+# (`gh attestation verify --source-ref`), which means something only while a
+# ruleset protects that branch. Publishing from `v<major>.x` release branches
+# takes `'v*.x'` added to this trigger in the template in `config`, not in a
+# consumer's copy, which `./config/pull` overwrites. The template reaches every
+# repository that publishes, so first make each of their rulesets cover that
+# pattern, including the creation of such branches.
+on:
+  push:
+    branches: [master]
+
+jobs:
+  publish:
+    name: Publish to Maven repositories
+    uses: SpineEventEngine/config/.github/workflows/publishing.yml@4bf65e2597957db418a992adef7e4261aff70d98
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    secrets: inherit
