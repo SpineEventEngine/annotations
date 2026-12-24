@@ -1,5 +1,4 @@
 [![Ubuntu build][ubuntu-build-badge]][gh-actions]
-[![codecov][codecov-badge]][codecov] &nbsp;
 [![license][license-badge]][license]
 
 # Spine Annotations
@@ -38,8 +37,6 @@ The commits made there are preserved in the history of this repository. In the m
 these commits, the numbers of pull requests and issues refer to `base-libraries`.
 
 [base-libraries]: https://github.com/SpineEventEngine/base-libraries
-[codecov]: https://codecov.io/gh/SpineEventEngine/annotations
-[codecov-badge]: https://codecov.io/gh/SpineEventEngine/annotations/branch/master/graph/badge.svg
 [license-badge]: https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat
 [license]: https://www.apache.org/licenses/LICENSE-2.0
 [gh-actions]: https://github.com/SpineEventEngine/annotations/actions
