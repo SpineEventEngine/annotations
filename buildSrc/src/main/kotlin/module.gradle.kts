@@ -20,6 +20,7 @@ import io.spine.dependency.build.ErrorProne
 import io.spine.dependency.build.JSpecify
 import io.spine.dependency.kotlinx.Coroutines
 import io.spine.dependency.lib.Kotlin
+import io.spine.dependency.local.Annotations
 import io.spine.dependency.local.Base
 import io.spine.dependency.local.Logging
 import io.spine.dependency.local.Reflect
@@ -123,7 +124,7 @@ fun Module.forceConfigurations() {
                     Reflect.lib,
                     // `substituteAnnotations()` replaces it with this project elsewhere;
                     // this pins the version for the configurations of Dokka.
-                    Base.annotations,
+                    Annotations.lib,
                     Base.lib,
                     Logging.lib,
                 )
@@ -145,7 +146,7 @@ fun Module.forceConfigurations() {
  * so they are left as they are.
  */
 fun Module.substituteAnnotations() {
-    val annotations = Base.annotations.substringBeforeLast(':')
+    val annotations = Annotations.lib.substringBeforeLast(':')
     configurations
         .matching { !it.name.startsWith("dokka") }
         .configureEach {
